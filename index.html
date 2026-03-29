@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>睡不好與大腦：神經科學深度解析報告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Segoe UI", "Noto Sans TC", Tahoma, sans-serif;
+        background-color: #f1f5f9;
+        color: #1e293b;
+      }
+
+      /* Scroll progress bar */
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, #6366f1, #3b82f6, #06b6d4);
+        z-index: 1000;
+        transition: width 0.1s linear;
+      }
+
+      /* Accordion */
+      .acc-body {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease,
+          padding 0.3s ease;
+      }
+      .acc-body.open {
+        max-height: 1200px;
+      }
+      .acc-icon {
+        transition: transform 0.3s ease;
+      }
+      .acc-icon.open {
+        transform: rotate(45deg);
+      }
+
+      /* Tabs */
+      .tab-btn {
+        border-bottom: 3px solid transparent;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .tab-btn.active {
+        border-bottom-color: #3b82f6;
+        color: #1d4ed8;
+        font-weight: 700;
+      }
+      .tab-pane {
+        display: none;
+      }
+      .tab-pane.active {
+        display: block;
+      }
+
+      /* Chart */
+      .chart-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        height: 280px;
+      }
+      @media (min-width: 768px) {
+        .chart-wrap {
+          height: 340px;
+        }
+      }
+
+      /* Card hover */
+      .hvr {
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .hvr:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Section pill */
+      .s-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 3px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+
+      /* Highlight border box */
+      .hbox {
+        border-left: 4px solid;
+        padding: 14px 16px;
+        border-radius: 0 10px 10px 0;
+      }
+
+      /* Medicine table */
+      .med-th {
+        background: #1e1b4b;
+        color: #fff;
+        padding: 14px 16px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-align: left;
+        vertical-align: top;
+      }
+      .med-label {
+        background: #f8fafc;
+        padding: 14px 16px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #475569;
+        vertical-align: top;
+      }
+      .med-td {
+        padding: 14px 16px;
+        font-size: 0.82rem;
+        color: #334155;
+        vertical-align: top;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      /* No scrollbar */
+      .noscroll::-webkit-scrollbar {
+        display: none;
+      }
+      .noscroll {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Mobile menu */
+      #mobile-menu {
+        display: none;
+      }
+      #mobile-menu.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Hero wave */
+      .hero-wave {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Scroll Progress -->
+    <div id="progress-bar"></div>
+
+    <!-- ─── NAVIGATION ─── -->
+    <nav
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100"
+    >
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <a
+            href="#top"
+            class="font-extrabold text-lg text-indigo-900 flex items-center gap-2 flex-shrink-0 hover:text-indigo-700 transition-colors"
+          >
+            <span class="text-2xl">🌙</span>
+            <span class="hidden sm:block">睡眠神經科學</span>
+          </a>
+          <!-- Desktop nav -->
+          <div
+            class="hidden lg:flex items-center gap-1 text-sm font-medium noscroll overflow-x-auto"
+          >
+            <a
+              href="#qa"
+              class="px-3 py-2 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors whitespace-nowrap"
+              >❓ 睡眠迷思</a
+            >
+            <a
+              href="#brain"
+              class="px-3 py-2 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors whitespace-nowrap"
+              >🧠 大腦機轉</a
+            >
+            <a
+              href="#insomnia"
+              class="px-3 py-2 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors whitespace-nowrap"
+              >⚠️ 失眠影響</a
+            >
+            <a
+              href="#demographics"
+              class="px-3 py-2 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors whitespace-nowrap"
+              >👥 族群困擾</a
+            >
+            <a
+              href="#treatment"
+              class="px-3 py-2 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors whitespace-nowrap"
+              >🏥 評估治療</a
+            >
+            <a
+              href="#hygiene"
+              class="px-3 py-2 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors whitespace-nowrap"
+              >💡 好眠習慣</a
+            >
+          </div>
+          <button
+            id="nav-toggle"
+            class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+            aria-label="選單"
+          >
+            <svg
+              id="menu-icon-bars"
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="pb-4 gap-1">
+          <a
+            href="#qa"
+            class="block px-4 py-2 text-slate-700 hover:bg-indigo-50 rounded-lg"
+            >❓ 睡眠迷思 Q&A</a
+          >
+          <a
+            href="#brain"
+            class="block px-4 py-2 text-slate-700 hover:bg-indigo-50 rounded-lg"
+            >🧠 大腦機轉</a
+          >
+          <a
+            href="#insomnia"
+            class="block px-4 py-2 text-slate-700 hover:bg-indigo-50 rounded-lg"
+            >⚠️ 慢性失眠影響</a
+          >
+          <a
+            href="#demographics"
+            class="block px-4 py-2 text-slate-700 hover:bg-indigo-50 rounded-lg"
+            >👥 各族群困擾</a
+          >
+          <a
+            href="#treatment"
+            class="block px-4 py-2 text-slate-700 hover:bg-indigo-50 rounded-lg"
+            >🏥 評估與治療</a
+          >
+          <a
+            href="#hygiene"
+            class="block px-4 py-2 text-slate-700 hover:bg-indigo-50 rounded-lg"
+            >💡 好眠習慣</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─── HERO HEADER ─── -->
+    <header
+      id="top"
+      class="relative bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-900 text-white overflow-hidden"
+    >
+      <!-- Decorative blobs -->
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full opacity-10 blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500 rounded-full opacity-10 blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 pt-16 pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <!-- Text -->
+          <div>
+            <div
+              class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-blue-200 text-xs font-semibold tracking-widest uppercase px-4 py-2 rounded-full mb-6"
+            >
+              🔬 神經科學 × 臨床睡眠醫學深度報告
+            </div>
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5"
+            >
+              睡不好<br />與大腦的關係
+            </h1>
+            <p class="text-indigo-200 text-lg leading-relaxed mb-8 max-w-lg">
+              從全球逾
+              <strong class="text-white">110 項實證研究</strong
+              >出發，深度解析大腦如何精密調控睡眠——涵蓋神經機轉、各族群特異困擾、最新臨床治療與有科學根據的日常好眠習慣。
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="#qa"
+                class="bg-white text-indigo-900 font-bold px-6 py-3 rounded-xl hover:bg-indigo-50 transition-colors shadow-lg"
+                >開始探索 →</a
+              >
+              <a
+                href="#treatment"
+                class="border border-white/40 text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/10 transition-colors"
+                >治療指南</a
+              >
+            </div>
+            <!-- Stats row -->
+            <div
+              class="mt-10 grid grid-cols-3 gap-4 border-t border-white/20 pt-8"
+            >
+              <div class="text-center">
+                <div class="text-3xl font-extrabold text-white">~30%</div>
+                <div class="text-xs text-indigo-300 mt-1">成人有失眠困擾</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-extrabold text-white">CBT-I</div>
+                <div class="text-xs text-indigo-300 mt-1">第一線非藥物治療</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-extrabold text-white">12</div>
+                <div class="text-xs text-indigo-300 mt-1">大迷思完整解析</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero image -->
+          <div class="hidden lg:flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <div
+                class="absolute -inset-4 bg-blue-400/30 rounded-3xl blur-2xl"
+              ></div>
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Insomnia.jpg/500px-Insomnia.jpg"
+                alt="失眠示意：夜間輾轉難眠，反覆盯著時鐘等待天亮"
+                class="relative rounded-2xl shadow-2xl w-full object-cover"
+              />
+              <div
+                class="absolute bottom-3 left-3 right-3 bg-black/65 backdrop-blur-sm rounded-xl p-3 text-center"
+              >
+                <p class="text-xs text-slate-200">
+                  全球約三分之一的成人在某些時期受失眠困擾
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave bottom -->
+      <div class="hero-wave">
+        <svg
+          viewBox="0 0 1440 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 64L48 56C96 48 192 32 288 26.7C384 21.3 480 26.7 576 32C672 37.3 768 42.7 864 40C960 37.3 1056 26.7 1152 21.3C1248 16 1344 16 1392 16L1440 16V64H1392C1344 64 1248 64 1152 64C1056 64 960 64 864 64C768 64 672 64 576 64C480 64 384 64 288 64C192 64 96 64 48 64H0Z"
+            fill="#f1f5f9"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main class="max-w-7xl mx-auto px-4 py-10 space-y-28">
+      <!-- ════════════════ PART 1: Q&A ════════════════ -->
+      <section id="qa" class="scroll-mt-20">
+        <div class="text-center mb-12">
+          <div class="s-pill bg-amber-100 text-amber-700">
+            Part 1 · 12 大迷思
+          </div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">
+            ❓ 臨床常見睡眠迷思 Q&A
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            從個性差異到補眠迷思、鬼壓床真相——透過神經科學與實證醫學，一次釐清
+            12 個最常見的睡眠疑問。
+          </p>
+        </div>
+        <div id="qa-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <div class="border-t-2 border-slate-200"></div>
+
+      <!-- ════════════════ PART 2: BRAIN ════════════════ -->
+      <section id="brain" class="scroll-mt-20">
+        <div class="text-center mb-12">
+          <div class="s-pill bg-indigo-100 text-indigo-700">
+            Part 2 · 神經科學
+          </div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">
+            🧠 誰在掌控睡眠？大腦的精密機轉
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            睡眠由「雙程序模型」精密調控——探索晝夜節律、睡眠分期、觸發器模型，以及做夢對記憶與情緒的深遠意義。
+          </p>
+        </div>
+
+        <!-- Hypnogram chart -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8 mb-8"
+        >
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-1">
+            典型八小時睡眠週期（Hypnogram）
+          </h3>
+          <p class="text-center text-sm text-slate-500 mb-6">
+            正常睡眠每 90–110 分鐘循環一次，整夜重複 4–5 個週期
+          </p>
+          <div class="chart-wrap"><canvas id="sleepCycleChart"></canvas></div>
+          <div
+            class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-center"
+          >
+            <div class="p-3 bg-slate-50 rounded-xl border-t-4 border-slate-400">
+              <div class="font-bold text-slate-700 mb-1">清醒期 Awake</div>
+              <div class="text-xs text-slate-500">入睡前或短暫醒來</div>
+            </div>
+            <div class="p-3 bg-blue-50 rounded-xl border-t-4 border-blue-500">
+              <div class="font-bold text-blue-800 mb-1">做夢期 REM</div>
+              <div class="text-xs text-slate-500">記憶鞏固與情緒調節</div>
+            </div>
+            <div
+              class="p-3 bg-indigo-50 rounded-xl border-t-4 border-indigo-400"
+            >
+              <div class="font-bold text-indigo-800 mb-1">淺眠期 N1/N2</div>
+              <div class="text-xs text-slate-500">心跳體溫下降，容易被喚醒</div>
+            </div>
+            <div
+              class="p-3 bg-purple-50 rounded-xl border-t-4 border-purple-700"
+            >
+              <div class="font-bold text-purple-900 mb-1">深眠期 N3</div>
+              <div class="text-xs text-slate-500">
+                身體修復、免疫增強、廢物清除
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-process model + flip-flop + dreams -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div
+            class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 hvr"
+          >
+            <div class="text-3xl mb-3">⏱️</div>
+            <h4 class="font-bold text-lg text-indigo-900 mb-3">
+              睡眠恆定驅動力（Process S）
+            </h4>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              神經元清醒時燃燒
+              ATP，釋放副產物「<strong>腺苷（Adenosine）</strong>」。前腦基底區腺苷濃度越高，睡意越濃——這是清醒越久越難抵抗睡眠的神經化學根源。<strong>咖啡因</strong>的機制正是競爭性阻斷腺苷受體。
+            </p>
+          </div>
+          <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 hvr">
+            <div class="text-3xl mb-3">☀️</div>
+            <h4 class="font-bold text-lg text-blue-900 mb-3">
+              晝夜節律（Process C）
+            </h4>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              中央生物鐘位於下視丘「<strong>視交叉上核（SCN）</strong>」。視網膜
+              ipRGC
+              光敏細胞傳入光訊號：白天抑制褪黑激素；夜晚促使松果體大量分泌，向全身廣播「準備休眠」指令。
+            </p>
+          </div>
+          <div
+            class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 hvr"
+          >
+            <div class="text-3xl mb-3">🔀</div>
+            <h4 class="font-bold text-lg text-emerald-900 mb-3">
+              觸發器模型（Flip-flop Switch）
+            </h4>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              睡眠/清醒由兩組互相拮抗的神經核區控制。前下視丘的「<strong>腹外側視前核（VLPO）</strong>」是睡眠大本營，透過
+              GABA
+              抑制覺醒系統（組織胺、去甲腎上腺素、血清素核區）。外側下視丘的「<strong>食慾素（Orexin）</strong>」是清醒穩定劑，防止白天突然入睡。
+            </p>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 rounded-2xl p-6 hvr">
+            <div class="text-3xl mb-3">💭</div>
+            <h4 class="font-bold text-lg text-amber-900 mb-3">
+              做夢的兩大神經科學意義
+            </h4>
+            <ul
+              class="text-slate-700 text-sm leading-relaxed space-y-2 list-disc pl-5"
+            >
+              <li>
+                <strong>記憶鞏固：</strong>REM
+                期大腦「重播」白天的學習神經迴路，將脆弱的短期記憶固化為長期記憶
+              </li>
+              <li>
+                <strong>情緒調節：</strong>REM
+                期去甲腎上腺素降至最低，在這個「神經化學安全」的環境中重處理痛苦記憶，剝離情緒外衣——「睡一覺感覺好多了」的生理根源
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Circadian clock image -->
+        <div
+          class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 text-center"
+        >
+          <h4 class="font-bold text-slate-800 text-xl mb-2">
+            人體生理時鐘：24 小時晝夜節律全圖
+          </h4>
+          <p class="text-sm text-slate-500 mb-5">
+            各時段體溫、褪黑激素、消化、認知等生理活動的精密排程
+          </p>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Biological_clock_human.svg/960px-Biological_clock_human.svg.png"
+            alt="人體生理時鐘示意圖：顯示 24 小時晝夜節律，包括各時段的體溫、荷爾蒙、消化等生理活動規律"
+            class="w-full max-w-3xl mx-auto rounded-xl border border-slate-100"
+          />
+          <p class="text-xs text-slate-400 mt-3">
+            圖片來源：Wikimedia Commons（CC BY-SA 3.0，YassineMrabet）
+          </p>
+        </div>
+      </section>
+
+      <div class="border-t-2 border-slate-200"></div>
+
+      <!-- ════════════════ PART 2b: INSOMNIA IMPACT ════════════════ -->
+      <section id="insomnia" class="scroll-mt-20">
+        <div class="text-center mb-12">
+          <div class="s-pill bg-red-100 text-red-700">延伸解析 · 神經病理</div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">
+            ⚠️ 慢性失眠的大腦病理與全身連鎖效應
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            慢性失眠不只是「睡不著」，而是一種大腦神經網路的病理改變，對全身系統造成毀滅性的連鎖影響。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+          <!-- Mechanisms -->
+          <div class="space-y-4">
+            <div class="hbox border-red-400 bg-red-50">
+              <h4 class="font-bold text-red-800 mb-2">
+                🔺 24 小時過度警覺（Hyperarousal）
+              </h4>
+              <p class="text-sm text-slate-700">
+                慢性失眠患者的大腦皮質與杏仁核在夜間葡萄糖代謝率異常偏高，交感神經系統持續亢奮，皮質醇無法在夜間正常下降。
+              </p>
+            </div>
+            <div class="hbox border-purple-400 bg-purple-50">
+              <h4 class="font-bold text-purple-800 mb-2">
+                🧹 類淋巴系統阻斷（Glymphatic System）
+              </h4>
+              <p class="text-sm text-slate-700">
+                深睡期神經膠細胞收縮以啟動類淋巴系統，透過腦脊髓液沖刷清除毒性代謝廢物——尤其是與<strong>阿茲海默症</strong>密切相關的
+                β-澱粉樣蛋白（Amyloid-β）與 Tau
+                蛋白。慢性失眠阻斷此機制，顯著加速大腦老化。
+              </p>
+            </div>
+            <div class="hbox border-indigo-400 bg-indigo-50">
+              <h4 class="font-bold text-indigo-800 mb-2">
+                💊 精神健康雙向共病
+              </h4>
+              <p class="text-sm text-slate-700">
+                慢性失眠破壞前額葉皮質對杏仁核的由上而下抑制控制，大幅增加憂鬱症與焦慮症風險。反之，憂鬱症的神經內分泌失調（血清素與多巴胺異常）也直接破壞睡眠結構，形成惡性循環。
+              </p>
+            </div>
+            <div class="hbox border-amber-400 bg-amber-50">
+              <h4 class="font-bold text-amber-800 mb-2">
+                ❤️ 代謝與心腦血管風險
+              </h4>
+              <p class="text-sm text-slate-700">
+                睡眠不足使交感神經夜間頻繁爆發，引發血管內皮發炎與血壓飆升；同時擾亂瘦素（Leptin）與飢餓素（Ghrelin）平衡，破壞胰島素敏感性，誘發第二型糖尿病、心肌梗塞與腦中風。
+              </p>
+            </div>
+            <div class="hbox border-teal-400 bg-teal-50">
+              <h4 class="font-bold text-teal-800 mb-2">🤕 偏頭痛的雙向因果</h4>
+              <p class="text-sm text-slate-700">
+                睡眠品質低落降低大腦皮層對痛覺的耐受閾值，成為偏頭痛的強大觸發因子；而頭痛發作時的劇痛又進一步破壞睡眠結構，兩者共享下視丘與腦幹的痛覺調節路徑。
+              </p>
+            </div>
+          </div>
+
+          <!-- Infographic image -->
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center self-start sticky top-24"
+          >
+            <h4 class="font-bold text-slate-800 mb-3 text-lg">
+              睡眠剝奪的全身健康影響
+            </h4>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Effects_of_sleep_deprivation.svg/960px-Effects_of_sleep_deprivation.svg.png"
+              alt="睡眠剝奪的主要健康影響：認知受損、記憶喪失、免疫力下降、心臟病、糖尿病等系統性傷害"
+              class="w-full max-w-md mx-auto rounded-xl border border-slate-100"
+            />
+            <p class="text-xs text-slate-400 mt-2">
+              圖片來源：Wikimedia Commons（CC0，Mikael Häggström）
+            </p>
+          </div>
+        </div>
+
+        <!-- Co-morbidity cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hvr">
+            <div class="text-2xl mb-3">😰</div>
+            <h5 class="font-bold text-slate-800 mb-2 text-sm">失眠 × 身心症</h5>
+            <p class="text-xs text-slate-600">
+              慢性失眠與焦慮症/憂鬱症雙向共病，共享神經傳導物質（血清素、去甲腎上腺素）失調機制。
+            </p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hvr">
+            <div class="text-2xl mb-3">🧬</div>
+            <h5 class="font-bold text-slate-800 mb-2 text-sm">
+              神經退化性疾病
+            </h5>
+            <p class="text-xs text-slate-600">
+              帕金森氏症、阿茲海默症幾乎全部伴隨嚴重睡眠障礙；快速動眼期行為障礙（RBD）是神經退化疾病的超早期預警信號。
+            </p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hvr">
+            <div class="text-2xl mb-3">🫀</div>
+            <h5 class="font-bold text-slate-800 mb-2 text-sm">心腦血管疾病</h5>
+            <p class="text-xs text-slate-600">
+              睡眠呼吸中止症（OSA）與慢性睡眠不足使夜間交感神經反覆爆發，長期引發高血壓、心肌梗塞與腦中風。
+            </p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hvr">
+            <div class="text-2xl mb-3">💉</div>
+            <h5 class="font-bold text-slate-800 mb-2 text-sm">代謝症候群</h5>
+            <p class="text-xs text-slate-600">
+              週末補眠研究証實：即便補眠後，受試者胰島素敏感性仍下降
+              27%，代謝損害並未逆轉。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="border-t-2 border-slate-200"></div>
+
+      <!-- ════════════════ PART 3: DEMOGRAPHICS ════════════════ -->
+      <section id="demographics" class="scroll-mt-20">
+        <div class="text-center mb-12">
+          <div class="s-pill bg-teal-100 text-teal-700">Part 3 · 族群分析</div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">
+            👥 各族群的特異睡眠困擾
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            不同人生階段的睡眠挑戰截然不同。點擊分頁深入了解成人、更年期婦女與銀髮族的神經病理機制。
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden"
+        >
+          <!-- Tab buttons -->
+          <div
+            class="flex border-b border-slate-200 px-4 pt-4 gap-2 overflow-x-auto noscroll"
+          >
+            <button
+              data-tab="adults"
+              class="tab-btn px-5 py-3 text-base font-medium active whitespace-nowrap"
+            >
+              💼 一般成人
+            </button>
+            <button
+              data-tab="menopause"
+              class="tab-btn px-5 py-3 text-base font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap"
+            >
+              🌡️ 更年期婦女
+            </button>
+            <button
+              data-tab="elderly"
+              class="tab-btn px-5 py-3 text-base font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap"
+            >
+              👴 銀髮族
+            </button>
+          </div>
+
+          <div class="p-6 md:p-8 min-h-64">
+            <!-- Adults Tab -->
+            <div id="tab-adults" class="tab-pane active">
+              <h3 class="text-xl font-bold text-slate-800 mb-2">
+                壓力與生活型態的三大隱形殺手
+              </h3>
+              <p class="text-slate-600 text-sm mb-6">
+                成年族群除慢性壓力型失眠外，以下三種障礙最為常見，患者往往長期不自知：
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-blue-50 rounded-2xl p-5">
+                  <div class="text-3xl mb-3">🦵</div>
+                  <h4 class="font-bold text-blue-900 mb-2">
+                    不寧腿症候群（RLS）
+                  </h4>
+                  <p class="text-sm text-slate-700 mb-3">
+                    靜止時腿部出現痠麻、蟲爬感或灼熱感，必須頻繁移動才能緩解，嚴重干擾入睡。
+                  </p>
+                  <div class="bg-blue-100 text-blue-800 rounded-lg p-3 text-xs">
+                    <strong>根本機轉：</strong>大腦中樞神經鐵質缺乏 →
+                    多巴胺系統障礙 → 脊髓感覺運動神經元過度興奮
+                  </div>
+                </div>
+                <div class="bg-indigo-50 rounded-2xl p-5">
+                  <div class="text-3xl mb-3">⚡</div>
+                  <h4 class="font-bold text-indigo-900 mb-2">
+                    週期性肢體抽動症（PLMD）
+                  </h4>
+                  <p class="text-sm text-slate-700 mb-3">
+                    睡眠中下肢每隔 20–40
+                    秒不自主規律抽動，引發頻繁微覺醒破壞睡眠連續性，患者多完全不知情。
+                  </p>
+                  <div
+                    class="bg-indigo-100 text-indigo-800 rounded-lg p-3 text-xs"
+                  >
+                    <strong>常見症狀：</strong
+                    >白天極度嗜睡與疲勞，多由伴侶發現異狀
+                  </div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-5">
+                  <div class="text-3xl mb-3">😮‍💨</div>
+                  <h4 class="font-bold text-slate-900 mb-2">
+                    睡眠呼吸中止（OSA）
+                  </h4>
+                  <p class="text-sm text-slate-700 mb-3">
+                    睡眠中咽喉軟組織反覆塌陷阻塞氣道，使大腦為求自保頻繁發出覺醒訊號，睡眠極度破碎。
+                  </p>
+                  <div
+                    class="bg-slate-200 text-slate-700 rounded-lg p-3 text-xs"
+                  >
+                    <strong>高危族群：</strong>肥胖者、中年男性、習慣仰睡者
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Menopause Tab -->
+            <div id="tab-menopause" class="tab-pane">
+              <h3 class="text-xl font-bold text-slate-800 mb-2">
+                更年期拼圖：荷爾蒙風暴引發的睡眠危機
+              </h3>
+              <p class="text-slate-600 text-sm mb-6">
+                超過
+                <strong>50%</strong>
+                處於更年期過渡期（Perimenopause）的婦女會經歷嚴重失眠，這是三種荷爾蒙同時劇烈波動的複合效應：
+              </p>
+              <div class="space-y-4">
+                <div class="flex gap-4 items-start bg-rose-50 rounded-2xl p-5">
+                  <span class="text-3xl flex-shrink-0">🌡️</span>
+                  <div>
+                    <h4 class="font-bold text-rose-800 mb-1">
+                      第一拼：雌激素（Estrogen）銳減
+                    </h4>
+                    <p class="text-sm text-slate-700">
+                      雌激素同時支撐體溫調節中樞與血清素生成。缺乏時，夜間劇烈熱潮紅（Hot
+                      flashes）與盜汗直接將大腦從深睡中喚醒，導致睡眠高度破碎。
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex gap-4 items-start bg-purple-50 rounded-2xl p-5"
+                >
+                  <span class="text-3xl flex-shrink-0">😴</span>
+                  <div>
+                    <h4 class="font-bold text-purple-800 mb-1">
+                      第二拼：黃體素（Progesterone）銳減
+                    </h4>
+                    <p class="text-sm text-slate-700">
+                      黃體素在大腦中具有天然鎮靜效應（直接作用於 GABA
+                      受體）。其急遽下降使中樞神經系統失去安撫力量，導致入睡困難。
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex gap-4 items-start bg-orange-50 rounded-2xl p-5"
+                >
+                  <span class="text-3xl flex-shrink-0">😓</span>
+                  <div>
+                    <h4 class="font-bold text-orange-800 mb-1">
+                      第三拼：皮質醇（Cortisol）升高
+                    </h4>
+                    <p class="text-sm text-slate-700">
+                      更年期生理不適加上「三明治世代」的心理壓力，導致壓力荷爾蒙飆升，使大腦持續處於高度警覺狀態，進一步破壞睡眠結構。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elderly Tab -->
+            <div id="tab-elderly" class="tab-pane">
+              <h3 class="text-xl font-bold text-slate-800 mb-2">
+                生理時鐘退化與神經退化的雙重挑戰
+              </h3>
+              <p class="text-slate-600 text-sm mb-6">
+                隨大腦老化，睡眠結構根本性改變——深睡大幅減少、生理時鐘前移；更有一個極具臨床警示意義的特殊障礙：
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-3">
+                  <div class="bg-amber-50 rounded-xl p-4">
+                    <h4 class="font-bold text-amber-800 mb-1 text-sm">
+                      ⏰ 睡眠相位前移
+                    </h4>
+                    <p class="text-xs text-slate-700">
+                      視交叉上核（SCN）退化 + 松果體鈣化 → 褪黑激素分泌銳減 →
+                      傍晚極度睏倦、凌晨 3–4 點早醒且無法再入睡。
+                    </p>
+                  </div>
+                  <div class="bg-amber-50 rounded-xl p-4">
+                    <h4 class="font-bold text-amber-800 mb-1 text-sm">
+                      💤 深眠大幅減少
+                    </h4>
+                    <p class="text-xs text-slate-700">
+                      大腦皮質萎縮導致慢波睡眠（N3期）顯著減少，睡眠極度淺薄；夜間頻尿、慢性疼痛更加劇頻繁中斷。
+                    </p>
+                  </div>
+                  <div class="bg-amber-50 rounded-xl p-4">
+                    <h4 class="font-bold text-amber-800 mb-1 text-sm">
+                      🩺 日落症候群
+                    </h4>
+                    <p class="text-xs text-slate-700">
+                      阿茲海默症患者常因 SCN
+                      受損而出現日夜節律顛倒，在傍晚至夜間出現混亂、激躁等症狀，為照護一大挑戰。
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-5">
+                  <div class="flex gap-3 items-start mb-3">
+                    <span class="text-2xl">🚨</span>
+                    <h4 class="font-bold text-red-800">
+                      快速動眼期睡眠行為障礙（RBD）
+                    </h4>
+                  </div>
+                  <p class="text-xs text-slate-700 mb-4">
+                    正常 REM 期腦幹抑制脊髓運動神經元（REM
+                    肌肉失張），使全身骨骼肌癱瘓。RBD
+                    患者此機制失效，導致將充滿暴力的夢境真實演出（揮拳、踢腿、大叫），極易造成自身或床伴受傷。
+                  </p>
+                  <div class="bg-red-100 rounded-xl p-3 text-xs text-red-900">
+                    <strong>⚠️ 極重要的臨床警訊：</strong><br />
+                    特發性 RBD 是
+                    <strong
+                      >α-突觸核蛋白病變（帕金森氏症、路易氏體失智症）的超早期臨床預警信號</strong
+                    >。<br /><br />
+                    致病性路易氏體最先侵犯腦幹中控制 REM
+                    肌肉失張的下側被蓋核（SLD），<strong
+                      >50–80% 的 RBD 患者</strong
+                    >在確診後 10–12 年內正式發展為神經退化性疾病。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="border-t-2 border-slate-200"></div>
+
+      <!-- ════════════════ PART 4: TREATMENT ════════════════ -->
+      <section id="treatment" class="scroll-mt-20">
+        <div class="text-center mb-12">
+          <div class="s-pill bg-emerald-100 text-emerald-700">
+            Part 4 · 臨床指南
+          </div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">
+            🏥 評估診斷與多元治療
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            睡眠問題絕不可放任！從精確診斷到
+            CBT-I、光照治療、最新藥物——了解完整的臨床治療全貌。
+          </p>
+        </div>
+
+        <!-- Step 1: Assessment tools -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-700 font-extrabold text-sm flex-shrink-0"
+              >1</span
+            >
+            <h3 class="text-xl font-bold text-slate-800">評估與診斷工具</h3>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-5 text-center hvr"
+            >
+              <div class="text-3xl mb-2">📊</div>
+              <h5 class="font-bold text-slate-800 mb-1">PSQI</h5>
+              <p class="text-xs text-slate-500">
+                匹茲堡睡眠品質指數<br />評估整體睡眠質量
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-5 text-center hvr"
+            >
+              <div class="text-3xl mb-2">😴</div>
+              <h5 class="font-bold text-slate-800 mb-1">ESS</h5>
+              <p class="text-xs text-slate-500">
+                艾普沃斯嗜睡量表<br />評估白天嗜睡程度
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-5 text-center hvr"
+            >
+              <div class="text-3xl mb-2">📋</div>
+              <h5 class="font-bold text-slate-800 mb-1">ISI</h5>
+              <p class="text-xs text-slate-500">
+                失眠嚴重度量表<br />量化失眠對生活干擾
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-5 text-center hvr"
+            >
+              <div class="text-3xl mb-2">📅</div>
+              <h5 class="font-bold text-slate-800 mb-1">睡眠日記</h5>
+              <p class="text-xs text-slate-500">
+                連續追蹤數週<br />真實作息與睡眠品質
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Instruments -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-extrabold text-sm flex-shrink-0"
+              >2</span
+            >
+            <h3 class="text-xl font-bold text-slate-800">常見睡眠儀器檢查</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div
+              class="bg-white border-l-4 border-blue-500 rounded-2xl p-5 shadow-sm hvr"
+            >
+              <div class="flex gap-3 items-start">
+                <span class="text-2xl flex-shrink-0">🏥</span>
+                <div>
+                  <h4 class="font-bold text-slate-800">
+                    多項式睡眠生理檢查（PSG）
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1 mb-3">
+                    睡眠醫學黃金標準。患者於睡眠實驗室過夜，同步記錄 EEG
+                    腦電圖、眼動、肌電、心電、呼吸氣流、血氧飽和度等多項生理訊號。
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <span
+                      class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full"
+                      >診斷 OSA / RBD</span
+                    >
+                    <span
+                      class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full"
+                      >夜間癲癇</span
+                    >
+                    <span
+                      class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full"
+                      >PLMD</span
+                    >
+                    <span
+                      class="bg-amber-100 text-amber-700 px-2 py-1 rounded-full"
+                      >需至睡眠中心過夜</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white border-l-4 border-emerald-500 rounded-2xl p-5 shadow-sm hvr"
+            >
+              <div class="flex gap-3 items-start">
+                <span class="text-2xl flex-shrink-0">🏠</span>
+                <div>
+                  <h4 class="font-bold text-slate-800">居家睡眠檢測（HST）</h4>
+                  <p class="text-xs text-slate-500 mt-1 mb-3">
+                    在自家床上進行的簡化版穿戴裝置，主要測量呼吸氣流、胸腹起伏與血氧濃度，舒適方便。
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <span
+                      class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full"
+                      >篩檢 OSA</span
+                    >
+                    <span
+                      class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full"
+                      >舒適方便</span
+                    >
+                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full"
+                      >無腦波記錄</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white border-l-4 border-purple-500 rounded-2xl p-5 shadow-sm hvr"
+            >
+              <div class="flex gap-3 items-start">
+                <span class="text-2xl flex-shrink-0">⏰</span>
+                <div>
+                  <h4 class="font-bold text-slate-800">
+                    多次入睡潛時檢查（MSLT）
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1 mb-3">
+                    PSG 後的白天進行，安排 5 次 20
+                    分鐘小睡機會，客觀測量入睡速度及進入 REM 期的時間。
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <span
+                      class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full"
+                      >診斷猝睡症</span
+                    >
+                    <span
+                      class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full"
+                      >量化日間嗜睡</span
+                    >
+                    <span
+                      class="bg-amber-100 text-amber-700 px-2 py-1 rounded-full"
+                      >極為耗時</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white border-l-4 border-teal-500 rounded-2xl p-5 shadow-sm hvr"
+            >
+              <div class="flex gap-3 items-start">
+                <span class="text-2xl flex-shrink-0">⌚</span>
+                <div>
+                  <h4 class="font-bold text-slate-800">
+                    活動記錄儀（Actigraphy）
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1 mb-3">
+                    配戴於手腕的微型裝置，透過高靈敏 3D
+                    加速規連續數週記錄動作與環境光照，以演算法推算睡眠-清醒週期。
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <span
+                      class="bg-teal-100 text-teal-700 px-2 py-1 rounded-full"
+                      >節律障礙評估</span
+                    >
+                    <span
+                      class="bg-teal-100 text-teal-700 px-2 py-1 rounded-full"
+                      >長期追蹤</span
+                    >
+                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full"
+                      >易將靜臥誤判為睡眠</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: CBT-I -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-extrabold text-sm flex-shrink-0"
+              >3</span
+            >
+            <h3 class="text-xl font-bold text-slate-800">
+              失眠認知行為治療（CBT-I）— 第一線首選
+            </h3>
+          </div>
+          <div
+            class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 md:p-8"
+          >
+            <div class="flex items-start gap-4 mb-6">
+              <span class="text-4xl flex-shrink-0">🥇</span>
+              <div>
+                <p class="font-extrabold text-emerald-800 text-lg">
+                  醫學指南強烈推薦：CBT-I 為所有慢性失眠患者的<u
+                    >第一線首選治療</u
+                  >
+                </p>
+                <p class="text-sm text-slate-600 mt-2">
+                  長期療效全面超越藥物，且完全無成癮風險。對原發性失眠、合併憂鬱症、更年期症候群的共病性失眠均具顯著療效。
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-white rounded-xl p-5">
+                <h5 class="font-bold text-emerald-800 mb-2">🎯 刺激控制療法</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  打破「床＝清醒/焦慮」的負面制約連結：只有極度睏倦時才能上床；床只用於睡覺；20
+                  分鐘睡不著就必須起床離開臥室；每天固定時間起床无論昨晚睡多糟。
+                </p>
+              </div>
+              <div class="bg-white rounded-xl p-5">
+                <h5 class="font-bold text-blue-800 mb-2">📉 睡眠限制療法</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  嚴格限制在床時間不超過實際平均睡著時數，人為拉高大腦的「睡眠驅動力」（累積腺苷），迫使睡眠變得紮實深沉。隨效率提升再逐步延長。
+                </p>
+              </div>
+              <div class="bg-white rounded-xl p-5">
+                <h5 class="font-bold text-purple-800 mb-2">💭 認知重建</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  引導患者挑戰並修正對睡眠的災難化思考（如「今晚沒睡好，明天的工作就全毀了」），降低對睡眠本身的過度預期焦慮，打破惡性循環。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Light therapy -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-700 font-extrabold text-sm flex-shrink-0"
+              >4</span
+            >
+            <h3 class="text-xl font-bold text-slate-800">光照治療</h3>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
+            <div class="flex gap-4 items-start">
+              <span class="text-3xl flex-shrink-0">☀️</span>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                針對晝夜節律睡眠障礙（日夜顛倒、時差、冬季憂鬱症、老年人睡眠相位前移），光照治療是最具科學實證的非藥物介入。大腦
+                SCN 對藍光波長極為敏感。早晨使用特製光照箱（發出高達
+                <strong>10,000 勒克斯</strong>強度的光線）照射視網膜
+                <strong>30 分鐘</strong
+                >，能強烈抑制殘餘褪黑激素並將生理時鐘向前重置，有效治療「晚睡晚起」的<strong>延遲型睡眠相位症候群</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Medication table -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 bg-red-100 rounded-full flex items-center justify-center text-red-700 font-extrabold text-sm flex-shrink-0"
+              >5</span
+            >
+            <h3 class="text-xl font-bold text-slate-800">失眠藥物完整比較</h3>
+          </div>
+          <div
+            class="overflow-x-auto rounded-2xl shadow-sm border border-slate-200"
+          >
+            <table class="w-full text-sm" style="min-width: 640px">
+              <thead>
+                <tr>
+                  <th class="med-th w-28 rounded-tl-2xl">比較項目</th>
+                  <th class="med-th">
+                    <div class="text-red-400 font-extrabold">傳統安眠藥</div>
+                    <div class="text-slate-300 text-xs font-normal mt-1">
+                      BZD / Z-drugs
+                    </div>
+                    <div class="text-slate-400 text-xs font-normal">
+                      悠樂丁 · Zolpidem · Zopiclone
+                    </div>
+                  </th>
+                  <th class="med-th">
+                    <div class="text-yellow-300 font-extrabold">
+                      褪黑激素促效劑
+                    </div>
+                    <div class="text-slate-300 text-xs font-normal mt-1">
+                      Melatonin Receptor Agonist
+                    </div>
+                    <div class="text-slate-400 text-xs font-normal">
+                      Ramelteon（柔速瑞）
+                    </div>
+                  </th>
+                  <th class="med-th rounded-tr-2xl">
+                    <div class="text-emerald-400 font-extrabold">
+                      雙重食慾素受體拮抗劑
+                    </div>
+                    <div class="text-slate-300 text-xs font-normal mt-1">
+                      DORAs（最新一代）
+                    </div>
+                    <div class="text-slate-400 text-xs font-normal">
+                      Suvorexant · Lemborexant · Daridorexant
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr>
+                  <td class="med-label">作用機制</td>
+                  <td class="med-td">
+                    活化 GABA-A 受體「全面踩煞車」，強迫中樞神經系統鎮靜入睡
+                  </td>
+                  <td class="med-td">
+                    模擬天然褪黑激素作用於 SCN 的 MT1/MT2
+                    受體，傳遞「天黑了」的節律訊號
+                  </td>
+                  <td class="med-td">
+                    阻斷食慾素（Orexin）促醒訊號，「放開大腦油門」，讓自然睡眠驅動力接管
+                  </td>
+                </tr>
+                <tr>
+                  <td class="med-label">成癮風險</td>
+                  <td class="med-td">
+                    <span class="text-red-600 font-bold text-base">⚠️ 高</span
+                    ><br /><span class="text-xs text-slate-500"
+                      >易產生耐受性與生理依賴；停藥引發比原先更嚴重的反彈失眠</span
+                    >
+                  </td>
+                  <td class="med-td">
+                    <span class="text-emerald-600 font-bold text-base"
+                      >✅ 無</span
+                    ><br /><span class="text-xs text-slate-500"
+                      >完全無成癮性，不引發反彈失眠</span
+                    >
+                  </td>
+                  <td class="med-td">
+                    <span class="text-emerald-600 font-bold text-base"
+                      >✅ 極低</span
+                    ><br /><span class="text-xs text-slate-500"
+                      >停藥反彈失眠風險極低</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td class="med-label">主要優點</td>
+                  <td class="med-td text-xs">快速且強力誘導入睡</td>
+                  <td class="med-td text-xs">
+                    安全性極高，適合老年族群；用於調整時差與節律障礙
+                  </td>
+                  <td class="med-td text-xs">
+                    同時顯著改善入睡困難與睡眠維持；<strong>保留自然腦波結構</strong>（不剝奪深睡）；可用於合併輕度
+                    OSA 患者；提升日間功能與認知
+                  </td>
+                </tr>
+                <tr>
+                  <td class="med-label">主要缺點</td>
+                  <td class="med-td text-xs">
+                    剝奪深層慢波睡眠；大幅增加老年人跌倒骨折風險；可能誘發危險的夢遊行為（睡眠駕駛、進食）
+                  </td>
+                  <td class="med-td text-xs">
+                    對嚴重失眠或睡眠維持困難的療效顯著低於傳統安眠藥
+                  </td>
+                  <td class="med-td text-xs">
+                    因 REM 潛伏期縮短，可能引發生動或奇特夢境
+                  </td>
+                </tr>
+                <tr class="bg-blue-50">
+                  <td class="med-label rounded-bl-2xl font-bold text-slate-800">
+                    臨床定位
+                  </td>
+                  <td class="med-td text-xs">
+                    急性期的短期輔助；在醫師指導下謹慎、限量、限時使用
+                  </td>
+                  <td class="med-td text-xs">
+                    節律性失眠、輪班工作、時差適應；老年族群安全首選
+                  </td>
+                  <td
+                    class="med-td text-xs text-emerald-800 font-bold rounded-br-2xl"
+                  >
+                    目前兼顧療效與安全性的最佳選擇；<br />慢性失眠的<strong
+                      >現代藥物優先方案</strong
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="border-t-2 border-slate-200"></div>
+
+      <!-- ════════════════ PART 5: DO & DON'T ════════════════ -->
+      <section id="hygiene" class="scroll-mt-20 pb-20">
+        <div class="text-center mb-12">
+          <div class="s-pill bg-purple-100 text-purple-700">
+            Part 5 · 日常實踐
+          </div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">
+            💡 睡眠習慣：科學全解析 DO & DON'T
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            從神經生理學與內分泌角度，深入解析每項睡前行為的真正影響——不只告訴你「怎麼做」，更解釋「為什麼」。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- ── DON'Ts ── -->
+          <div>
+            <h3
+              class="text-2xl font-bold text-red-700 mb-6 flex items-center gap-3"
+            >
+              <span
+                class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-xl"
+                >❌</span
+              >
+              睡前地雷行為
+            </h3>
+            <div class="space-y-3" id="donts-list"></div>
+
+            <!-- Insomnia image at bottom of DON'T column -->
+            <div
+              class="mt-6 rounded-2xl overflow-hidden border border-red-100 shadow-sm"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Depiction_of_a_person_suffering_from_Insomnia_%28sleeplessness%29_%28cropped%29.png/330px-Depiction_of_a_person_suffering_from_Insomnia_%28sleeplessness%29_%28cropped%29.png"
+                alt="睡前使用手機：藍光抑制褪黑激素分泌，導致入睡困難與報復性熬夜"
+                class="w-full"
+              />
+              <div
+                class="bg-red-50 py-3 px-4 text-center text-xs text-slate-500"
+              >
+                「報復性熬夜」：明知該睡卻捨不得放下手機<br />（Wikimedia
+                Commons，CC BY-SA 4.0）
+              </div>
+            </div>
+          </div>
+
+          <!-- ── DOs ── -->
+          <div>
+            <h3
+              class="text-2xl font-bold text-emerald-700 mb-6 flex items-center gap-3"
+            >
+              <span
+                class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-xl"
+                >✅</span
+              >
+              科學好眠習慣
+            </h3>
+            <div class="space-y-3" id="dos-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="bg-slate-900 text-slate-400 py-14 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-8">
+          <div>
+            <h4
+              class="text-white font-bold mb-3 text-lg flex items-center gap-2"
+            >
+              🌙 睡眠神經科學
+            </h4>
+            <p class="text-sm leading-relaxed">
+              本文以臨床睡眠醫學與神經科學研究為基礎，整合超過 110
+              項實證研究文獻，為一般大眾提供深度且具科學根據的睡眠健康資訊。
+            </p>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-3 text-lg">內容涵蓋</h4>
+            <ul class="text-sm space-y-1.5">
+              <li>• 12 項臨床常見睡眠迷思完整解答</li>
+              <li>• 大腦睡眠機轉神經科學深度解析</li>
+              <li>• 三大族群的特異睡眠困擾與機轉</li>
+              <li>• 最新 CBT-I 與三代藥物治療指南</li>
+              <li>• 神經生理學實證的日常好眠習慣</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-3 text-lg">注意事項</h4>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              本文僅供健康資訊教育目的，不構成醫療診斷或治療建議。若有持續性睡眠困擾，請諮詢睡眠專科醫師或神經科醫師。
+            </p>
+            <p class="text-xs text-slate-600 mt-3">
+              圖片來源：Wikimedia Commons (CC0 · CC BY-SA 3.0 · CC BY-SA 4.0)
+            </p>
+          </div>
+        </div>
+        <div
+          class="border-t border-slate-700 pt-6 text-center text-xs text-slate-600"
+        >
+          互動式睡眠健康深度報告 |
+          資料來源：睡不好與大腦的關係（神經科學與臨床睡眠醫學深度分析報告）
+        </div>
+      </div>
+    </footer>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // ── Progress bar ──
+        const bar = document.getElementById("progress-bar");
+        window.addEventListener(
+          "scroll",
+          () => {
+            const docH =
+              document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = (window.scrollY / docH) * 100 + "%";
+          },
+          { passive: true },
+        );
+
+        // ── Mobile nav toggle ──
+        document.getElementById("nav-toggle").addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.toggle("open");
+        });
+        document.querySelectorAll("#mobile-menu a").forEach((a) => {
+          a.addEventListener("click", () =>
+            document.getElementById("mobile-menu").classList.remove("open"),
+          );
+        });
+
+        // ── Q&A Data ──
+        const qaData = [
+          {
+            q: "睡不好跟個性有沒有關係？女性比男性容易睡不好？",
+            a: "有顯著關聯。「神經質」（Neuroticism）得分高者，大腦邊緣系統對壓力敏感度更高，失眠風險顯著上升；「外向性」與「嚴謹性」較高者則通常睡眠品質較佳。\n\n性別方面存在有趣矛盾：客觀 PSG 數據顯示女性睡眠品質通常優於男性，但主觀失眠感受的盛行率卻明顯更高（65% vs 50%）。主因是生理期、懷孕、更年期的荷爾蒙波動直接改變睡眠結構，以及對焦慮/憂鬱的較高易感性。",
+          },
+          {
+            q: "腦神經衰弱是什麼？和睡眠有沒有關係？",
+            a: "「腦神經衰弱」在現代精神醫學中多被重新歸類為廣泛性焦慮症或身心症表徵。其本質並非神經細胞真正「衰弱」，而是中樞神經系統處於「過度警覺」與「長期過度緊繃」的失調狀態。\n\n這種自律神經系統的長期失調會直接引發嚴重的睡眠障礙（入睡困難、淺眠多夢、徹夜難眠）。若只用安眠藥治標而未針對底層神經緊張與焦慮進行根本治療，往往難以獲得長期療效，且可能導致藥物依賴。",
+          },
+          {
+            q: "睡眠有黃金時段？日夜顛倒很傷身？作息規律有多重要？",
+            a: "是的！英國生物資料庫 8 萬人大型加速規研究證實：晚上 10–11 點間入睡者心血管疾病風險最低；午夜後入睡風險增加 25%；晚於 10 點前入睡風險亦上升。原因是此時段最能與褪黑激素自然分泌高峰吻合。\n\n日夜顛倒即便對天生夜貓子也有害——史丹佛超大型研究顯示，熬夜到凌晨才入睡者，罹患精神與行為障礙的比例顯著較高。長期日夜顛倒導致皮質醇分泌異常、胰島素阻抗增加、免疫功能受損，大幅增加代謝症候群與神經退化疾病風險。",
+          },
+          {
+            q: "午睡到底是好是壞？老人家怕晚上睡不著……",
+            a: "取決於長度與時機。短暫午睡（15–20 分鐘）能有效清除大腦累積的腺苷，快速恢復認知功能與注意力，且不會進入難以喚醒的深層睡眠。\n\n然而超過 30 分鐘就會進入 N3 深睡期，醒後產生強烈「睡眠慣性」（昏沉感）；更嚴重的是，過長午睡大幅消耗夜間所需的腺苷累積量，直接導致夜晚睡眠驅動力不足。已有夜間失眠困擾的成年人或老人家，應盡量避免日間午睡。",
+          },
+          {
+            q: "多少的睡眠才足夠？補眠補得回來嗎？",
+            a: "成年人睡眠需求通常為 7–9 小時，但受基因影響存在個體差異。更重要的是睡眠「連續性」和「深睡比例」，而非單純追求時數——被頻繁中斷的 8 小時，效果遠遜於連續深沉的 6 小時。\n\n補眠的迷思已被科學明確否定：週末補眠研究顯示，受試者的胰島素敏感性依然下降 27%，代謝損害完全未逆轉，且生物節律被進一步破壞，導致隨後工作日面臨更嚴重的失眠。規律作息才是根本解方。",
+          },
+          {
+            q: "真的有美容覺？黑眼圈跟失眠有關係嗎？",
+            a: "美容覺有堅實的神經內分泌學根據：深睡期腦下垂體大量釋放生長激素，促進細胞修復與皮膚膠原蛋白合成；同時良好睡眠能降低皮質醇水平，減少全身性組織發炎。睡眠剝奪確實使皮膚看起來更蒼白、粗糙、多皺紋。\n\n黑眼圈的主要成因其實是遺傳（黑色素沉澱）與皮膚老化。但睡眠不足扮演「放大鏡」角色：體液失衡導致眼周微血管擴張，缺氧血（暗紅色）在皮下更加明顯，加上浮腫產生的陰影，讓黑眼圈看起來嚴重許多。",
+          },
+          {
+            q: "什麼是鬼壓床？為什麼會發生？",
+            a: "「鬼壓床」的醫學正式名稱是「睡眠癱瘓症」（Sleep Paralysis）。正常 REM 睡眠期，腦幹會釋放 GABA 與甘氨酸抑制全身骨骼肌，防止我們把夢境演出來（REM 肌肉失張）。\n\n突然從 REM 醒來時，意識已恢復但肌肉抑制訊號尚未解除，導致身體無法動彈。同時中腦交感神經亢奮，加上呼吸肌群張力改變引發胸悶，大腦邊緣系統恐懼中樞被強烈激發，產生感覺有入侵者或胸口被重壓的生動幻覺。約 8% 的正常人一生中至少會經歷一次，壓力大與作息不規律時更容易發生。",
+          },
+          {
+            q: "什麼是睡眠運動障礙？睡眠中的動作正常嗎？",
+            a: "超出正常翻身範疇的睡眠動作，可能屬於特定障礙：\n\n① 入睡抽動（Hypnic Jerks）：剛入睡時大腦移交運動控制的局部肌肉收縮，伴隨墜落感，屬正常現象。\n\n② 週期性肢體抽動症（PLMD）：NREM 期下肢每 20–40 秒規律不自主抽動，引發微覺醒破壞睡眠連續性，患者多完全不自知，常由伴侶發現。\n\n③ 快速動眼期睡眠行為障礙（RBD）：腦幹肌肉抑制機制失效，將充滿暴力的夢境付諸行動，是帕金森氏症等神經退化疾病的早期預警信號。",
+          },
+          {
+            q: "睡不好跟寢具有關？什麼睡姿比較好？",
+            a: "寢具與姿勢對脊椎神經壓迫及呼吸道通暢度有決定性影響。枕頭高度必須填補頸部與床墊的空隙：仰睡者需較低的頸椎支撐枕；側睡者需較高的枕頭以維持頭部與脊柱呈一直線。\n\n側睡是最佳選擇：有效防止氣道塌陷，左側睡能減少胃酸逆流，是 OSA 患者的首選；仰睡對脊椎壓力最小，但會加重打鼾；趴睡迫使頸椎長時間極度扭轉，引發頸神經根壓迫，臨床普遍不建議。",
+          },
+          {
+            q: "分床／分房睡比較好嗎？「睡眠離婚」有科學根據？",
+            a: "「睡眠離婚」有其優缺點需要權衡。優點：消除伴侶打鼾、肢體抽動等干擾，研究顯示平均每晚增加 37 分鐘睡眠，超過一半的人睡眠品質顯著提升，進而改善日間情緒與人際關係耐受度。\n\n缺點：同床共枕的肌膚接觸會刺激大腦分泌催產素（Oxytocin），這種荷爾蒙能顯著降低皮質醇、促進安全感與深層睡眠；分床可能減少自發性肌膚接觸，引發情感疏離感。若選擇分房睡，伴侶必須更刻意安排清醒時的高質量親密時間。",
+          },
+          {
+            q: "失眠一定要吃藥嗎？安眠藥會上癮？褪黑激素有效嗎？",
+            a: "第一線治療是 CBT-I（非藥物）而非藥物，長期療效全面超越安眠藥且無成癮風險。傳統安眠藥（BZD/Z-drugs）透過全面活化 GABA-A 受體，長期使用極易產生耐受性與生理依賴性；停藥會引發強烈的反彈性失眠。\n\n褪黑激素不是強效安眠藥，而是生物時鐘的「調節器」。低劑量（0.5–3mg）能縮短入睡潛伏期 7–12 分鐘，特別適合時差或輪班工作者，但對睡眠維持困難的療效較弱。最新的 DORAs（食慾素受體拮抗劑）在療效、安全性與成癮風險方面均優於傳統安眠藥，已成為現代慢性失眠的優先藥物選擇。",
+          },
+          {
+            q: "裸睡有助睡眠？腦波音樂、腦波儀真的有效嗎？",
+            a: "裸睡有堅實的生理學依據：大腦啟動睡眠程序需要先降低核心體溫，裸睡能促進體表微血管散熱，加速核心體溫下降，幫助更快進入並維持深層慢波睡眠。伴侶共同裸睡更能大幅激發催產素分泌，降低焦慮感。\n\n腦波音樂採用「雙腦協頻」（Binaural Beats）技術：左右耳接收頻率微小差異的純音，大腦聽覺皮層計算出低頻振盪。研究證實，頻率差 1–8 Hz（對應 Delta/Theta 波）的音訊能透過腦波同步效應引導大腦降頻入睡，可縮短入睡時間、降低焦慮，並在 PSG 中觀察到 N3 深睡期比例增加。",
+          },
+        ];
+
+        const qaGrid = document.getElementById("qa-grid");
+        qaData.forEach((item, i) => {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden";
+          card.innerHTML = `
+        <button onclick="toggleAcc(${i})" class="w-full text-left px-5 py-4 flex justify-between items-center gap-3 hover:bg-slate-50 transition-colors focus:outline-none">
+          <span class="font-semibold text-slate-800 text-sm leading-snug">${item.q}</span>
+          <span id="icon-${i}" class="acc-icon text-slate-400 text-xl font-light flex-shrink-0">+</span>
+        </button>
+        <div id="acc-${i}" class="acc-body">
+          <div class="px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 whitespace-pre-line">${item.a}</div>
+        </div>`;
+          qaGrid.appendChild(card);
+        });
+
+        window.toggleAcc = function (i) {
+          const body = document.getElementById("acc-" + i);
+          const icon = document.getElementById("icon-" + i);
+          const isOpen = body.classList.contains("open");
+          // close all
+          document
+            .querySelectorAll(".acc-body")
+            .forEach((b) => b.classList.remove("open"));
+          document
+            .querySelectorAll(".acc-icon")
+            .forEach((ic) => ic.classList.remove("open"));
+          if (!isOpen) {
+            body.classList.add("open");
+            icon.classList.add("open");
+          }
+        };
+
+        // ── Demographics Tabs ──
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.tab;
+            document
+              .querySelectorAll(".tab-btn")
+              .forEach((b) =>
+                b.classList.remove(
+                  "active",
+                  "text-slate-500",
+                  "hover:text-slate-700",
+                ),
+              );
+            document.querySelectorAll(".tab-btn").forEach((b) => {
+              b.classList.add("text-slate-500");
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            btn.classList.remove("text-slate-500");
+            document
+              .querySelectorAll(".tab-pane")
+              .forEach((p) => p.classList.remove("active"));
+            document.getElementById("tab-" + target).classList.add("active");
+          });
+        });
+
+        // ── Sleep Cycle Chart ──
+        const ctx = document.getElementById("sleepCycleChart").getContext("2d");
+        const stagesData = [4, 3, 2, 1, 2, 1, 2, 3, 2, 1, 2, 3, 2, 3, 4];
+        const labels = stagesData.map((_, i) => {
+          const h = Math.round((i / stagesData.length) * 8);
+          return i === 0
+            ? "入睡"
+            : i === stagesData.length - 1
+              ? "清醒"
+              : [2, 4, 6, 8, 10, 12].includes(i)
+                ? `第${Math.round(i / 2)}小時`
+                : "";
+        });
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "睡眠階段",
+                data: stagesData,
+                borderColor: "#6366f1",
+                backgroundColor: "rgba(99,102,241,0.12)",
+                borderWidth: 2.5,
+                tension: 0.3,
+                fill: true,
+                pointRadius: stagesData.map((v) =>
+                  v === 4 || v === 1 ? 5 : 3,
+                ),
+                pointBackgroundColor: stagesData.map((v) =>
+                  v === 1
+                    ? "#7c3aed"
+                    : v === 3
+                      ? "#3b82f6"
+                      : v === 4
+                        ? "#94a3b8"
+                        : "#818cf8",
+                ),
+                pointBorderColor: "#fff",
+                pointBorderWidth: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const stages = [
+                      "",
+                      "深眠期 N3",
+                      "淺眠期 N1/N2",
+                      "做夢期 REM",
+                      "清醒",
+                    ];
+                    return stages[ctx.parsed.y] || "";
+                  },
+                },
+              },
+            },
+            scales: {
+              y: {
+                reverse: true,
+                min: 1,
+                max: 4,
+                ticks: {
+                  stepSize: 1,
+                  callback: (v) =>
+                    ["", "深眠 N3", "淺眠 N1/N2", "REM 做夢", "清醒"][v] || "",
+                },
+                grid: { color: "rgba(0,0,0,0.06)" },
+              },
+              x: {
+                ticks: { maxRotation: 0, font: { size: 11 } },
+                grid: { display: false },
+              },
+            },
+          },
+        });
+
+        // ── DON'T items ──
+        const donts = [
+          {
+            icon: "🍔",
+            title: "睡前宵夜",
+            detail:
+              "高脂肪食物迫使消化系統夜間加班，核心體溫持續高檔阻礙深睡。平躺更易引發胃食道逆流（GERD），觸發頻繁微覺醒。若極度飢餓，可少量攝取含<strong>色胺酸</strong>（Tryptophan）的食物（一片全麥餅乾或半杯溫牛奶）協助合成褪黑激素。",
+          },
+          {
+            icon: "🍷",
+            title: "睡前飲酒",
+            detail:
+              "酒精雖短暫加速入睡，但下半夜代謝時產生強烈「反彈性興奮」（Rebound Arousal），大幅剝奪 REM 睡眠，並因肌肉鬆弛效果惡化打鼾與 OSA。臨床建議：睡前 <strong>4–6 小時</strong>絕對禁酒。",
+          },
+          {
+            icon: "☕",
+            title: "咖啡因 / 尼古丁攝取",
+            detail:
+              "咖啡因的分子結構與腺苷高度相似，可「鳩佔鵲巢」競爭性阻斷腺苷受體，人體半衰期長達 <strong>3–7 小時</strong>——午後一杯咖啡，入夜後依然在阻斷睡意。尼古丁則直接興奮交感神經；重度吸菸者夜間因戒斷反應而頻繁醒來。",
+          },
+          {
+            icon: "🏋️",
+            title: "睡前劇烈運動",
+            detail:
+              "中高強度運動大幅升高核心體溫並分泌腎上腺素，大腦需數小時才能完全冷卻放鬆。睡前 2 小時內劇烈運動將造成嚴重入睡困難。正確做法：睡前僅適合和緩的<strong>瑜珈或靜態伸展</strong>，幫助放鬆肌肉張力。",
+          },
+          {
+            icon: "📱",
+            title: "睡前 3C 藍光",
+            detail:
+              "電子螢幕散發的短波長「藍光」透過視網膜 ipRGC 細胞強烈抑制褪黑激素分泌，欺騙 SCN「現在還是白天」，延遲生理時鐘並延長入睡潛伏期。建議睡前 <strong>1–2 小時實施電子產品宵禁</strong>，臥室光源改為低色溫暖光並調暗亮度。",
+          },
+          {
+            icon: "😤",
+            title: "報復性睡前拖延症",
+            detail:
+              "白天缺乏自主時間，夜間強迫性地滑手機、追劇進行心理補償。高刺激性內容大量分泌多巴胺，阻止大腦腦波從清醒的高頻 <strong>Beta 波</strong>，降頻過渡到入睡必需的 <strong>Alpha 與 Theta 波</strong>，讓入睡變得極為困難。",
+          },
+        ];
+
+        const dontsList = document.getElementById("donts-list");
+        donts.forEach((item) => {
+          const el = document.createElement("div");
+          el.className =
+            "bg-white rounded-2xl border border-red-100 shadow-sm overflow-hidden";
+          el.innerHTML = `
+        <div class="bg-red-50 px-5 py-3 flex items-center gap-3">
+          <span class="text-xl">${item.icon}</span>
+          <div class="font-bold text-slate-800">${item.title}</div>
+        </div>
+        <div class="px-5 py-4 text-sm text-slate-600 leading-relaxed">${item.detail}</div>`;
+          dontsList.appendChild(el);
+        });
+
+        // ── DO items ──
+        const dos = [
+          {
+            icon: "🌑",
+            title: "打造完全黑暗的臥室",
+            detail:
+              "人類眼皮具透光性，即使閉眼，小夜燈或電子設備待機燈光仍會穿透干擾 SCN，降低褪黑激素分泌量使睡眠變淺。使用<strong>全遮光窗簾</strong>並關閉所有光源；若環境無法完全遮光，配戴服貼的<strong>遮光眼罩</strong>是最有效的物理性保護措施。",
+          },
+          {
+            icon: "🌡️",
+            title: "保持臥室涼爽（18–22°C）",
+            detail:
+              "大腦啟動睡眠程序需要先降低核心體溫。涼爽的臥室環境有助於體表微血管散熱，幫助大腦更快進入深層慢波睡眠。<strong>裸睡</strong>能進一步促進散熱，同時促進催產素（Oxytocin）分泌，降低焦慮感、加深睡眠。",
+          },
+          {
+            icon: "🌅",
+            title: "固定作息 + 晨間光照",
+            detail:
+              "研究指出晚上 <strong>10–11 點間入睡</strong>者心血管疾病風險最低。固定每天的<strong>起床時間</strong>是校正生理時鐘最關鍵的一步，無論昨晚睡多糟。早晨接受充足自然光照（或萬勒克斯光照箱）能強力重置 SCN，幫助夜間更快入睡。",
+          },
+          {
+            icon: "📐",
+            title: "正確睡眠姿勢與寢具",
+            detail:
+              "寢具核心原則是「維持中立性」——頸椎與脊柱呈一直線。<strong>側睡</strong>最佳：防止氣道塌陷；左側睡減少胃酸逆流；是 OSA 患者首選。枕頭高度因姿勢而異：側睡需較高，仰睡需較低。體型較大者需要更硬的床墊支撐。",
+          },
+          {
+            icon: "🧘",
+            title: "建立睡前放鬆儀式",
+            detail:
+              "睡前 1 小時進行和緩活動（拉筋、記日記、聽輕音樂、冥想）告訴大腦「準備休息了」。可嘗試<strong>雙腦協頻音樂（Binaural Beats）</strong>：頻率差 1–8 Hz 的音訊透過腦波同步效應，研究顯示能引導大腦降頻過渡入睡並增加 N3 深睡期比例。",
+          },
+          {
+            icon: "💊",
+            title: "天然助眠補充品（需評估適合性）",
+            detail:
+              "<strong>褪黑激素（0.5–3mg低劑量）：</strong>用於節律調整，縮短入睡潛伏期，特別適合時差或輪班工作者<br><strong>纈草（Valerian Root）：</strong>抑制大腦中 GABA 的分解，延長鎮靜效果，連續使用數週可改善主觀睡眠品質<br><strong>鎂（Magnesium）：</strong>阻斷 NMDA 受體過度興奮並作為 GABA 受體激動劑，緩解因肌肉緊繃與神經焦慮引發的失眠",
+          },
+        ];
+
+        const dosList = document.getElementById("dos-list");
+        dos.forEach((item) => {
+          const el = document.createElement("div");
+          el.className =
+            "bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden";
+          el.innerHTML = `
+        <div class="bg-emerald-50 px-5 py-3 flex items-center gap-3">
+          <span class="text-xl">${item.icon}</span>
+          <div class="font-bold text-slate-800">${item.title}</div>
+        </div>
+        <div class="px-5 py-4 text-sm text-slate-600 leading-relaxed">${item.detail}</div>`;
+          dosList.appendChild(el);
+        });
+      }); // DOMContentLoaded
+    </script>
+  </body>
+</html>
